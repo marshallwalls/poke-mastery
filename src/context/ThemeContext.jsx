@@ -35,6 +35,3 @@ export function ThemeProvider({ children }) {
     </ThemeContext.Provider>
   )
 }
-
-// 3. Create a Custom Hook (The "Radio Receiver")
-//export const useTheme = () => useContext(ThemeContext);

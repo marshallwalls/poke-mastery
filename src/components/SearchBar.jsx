@@ -1,7 +1,14 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 export function SearchBar({ onSearch }) {
   const [input, setInput] = useState('');
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, []);
 
   useEffect(() => {
     // 1. Set a timer
@@ -17,6 +24,7 @@ export function SearchBar({ onSearch }) {
   return (
     <div style={{ marginBottom: '20px' }}>
       <input
+        ref={inputRef}
         type="text"
         placeholder="Search Pokémon (e.g. pikachu)"
         value={input}
